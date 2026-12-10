@@ -1,0 +1,1114 @@
+/* cazaflow-tema-v3.css: tema DNA CazaFlow (claro/escuro), carregador, Instagram, ajustes WhatsApp escuro, menu da caixa de entrada */
+/* ===================================================================== */
+/* ================ CAZAFLOW DNA v2: modo claro e escuro ================ */
+/* Mesma linha da LP do Caza Nexo: preto quente, laranja, verde.         */
+/* Liga com a classe cz-dna no <html>. Escuro: cz-dna + cz-dark.         */
+/* Conversa de WhatsApp fica igual ao WhatsApp nos dois modos.           */
+/* ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+/* ---------- Tokens: modo claro (padrão) ---------- */
+html.cz-dna {
+  --cz-bg: #F6F3EE;
+  --cz-surface: #FFFFFF;
+  --cz-surface-2: #FBF9F6;
+  --cz-rail: #EFEAE3;
+  --cz-fill: rgba(28, 25, 21, 0.04);
+  --cz-fill-2: rgba(28, 25, 21, 0.07);
+  --cz-line: rgba(28, 25, 21, 0.09);
+  --cz-line-2: rgba(28, 25, 21, 0.16);
+  --cz-text: #1C1915;
+  --cz-text-2: #57524B;
+  --cz-muted: #8A847C;
+  --cz-grid: rgba(28, 25, 21, 0.035);
+  --cz-glow: rgba(224, 123, 34, 0.10);
+  --cz-shadow: 0 1px 2px rgba(28, 25, 21, 0.05), 0 8px 24px rgba(28, 25, 21, 0.06);
+  --cz-acc: #E07B22;
+  --cz-acc-hi: #FFA24A;
+  --cz-acc-text: #B85F10;
+  --cz-on-acc: #1A0E04;
+  --cz-acc-soft: rgba(224, 123, 34, 0.12);
+  --cz-acc-line: rgba(224, 123, 34, 0.45);
+  --cz-ok: #16A34A;
+  --cz-radius: 14px;
+  --cz-f-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --cz-f-body: "DM Sans", system-ui, sans-serif;
+  --cz-f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Tokens: modo escuro ---------- */
+html.cz-dna.cz-dark {
+  --cz-bg: #070605;
+  --cz-surface: #12100E;
+  --cz-surface-2: #15120F;
+  --cz-rail: #0B0A08;
+  --cz-fill: rgba(255, 255, 255, 0.04);
+  --cz-fill-2: rgba(255, 255, 255, 0.07);
+  --cz-line: rgba(255, 255, 255, 0.09);
+  --cz-line-2: rgba(255, 255, 255, 0.16);
+  --cz-text: #F4F0EB;
+  --cz-text-2: #A9A39B;
+  --cz-muted: #716C65;
+  --cz-grid: rgba(255, 255, 255, 0.025);
+  --cz-glow: rgba(224, 123, 34, 0.10);
+  --cz-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --cz-acc-text: #FFA24A;
+  --cz-ok: #4ADE80;
+  color-scheme: dark;
+}
+
+/* ===================================================================== */
+/* 1) TIPOGRAFIA                                                          */
+/* ===================================================================== */
+html.cz-dna body,
+html.cz-dna body *:not(svg):not(path):not(i):not([class*="fa-"]):not(.material-icons) {
+  font-family: var(--cz-f-body) !important;
+}
+html.cz-dna body:not(#cz) h1, html.cz-dna body:not(#cz) h2, html.cz-dna body:not(#cz) h3,
+html.cz-dna body:not(#cz) .text-lg.font-semibold, html.cz-dna body:not(#cz) .text-xl, html.cz-dna body:not(#cz) .text-2xl,
+html.cz-dna body:not(#cz) #widget-header-title, html.cz-dna body:not(#cz) [id^="data-stage-name-"],
+html.cz-dna .topmenu-navtitle, html.cz-dna .hr-modal .hr-card-header__main {
+  font-family: var(--cz-f-display) !important;
+  letter-spacing: -0.02em;
+}
+html.cz-dna body:not(#cz) th, html.cz-dna body:not(#cz) .hr-data-table__header *,
+html.cz-dna body:not(#cz) .tabulator-col-title, html.cz-dna body:not(#cz) .text-xs.uppercase {
+  font-family: var(--cz-f-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ===================================================================== */
+/* 2) AZUL DO GHL VIRA LARANJA (vale nos dois modos)                      */
+/* ===================================================================== */
+/* Componentes "hr-" (abas, checkbox, campos, botões) leem variáveis --n- */
+html.cz-dna [style*="--n-"] {
+  --n-bar-color: var(--cz-acc) !important;
+  --n-tab-text-color-active: var(--cz-acc-text) !important;
+  --n-tab-text-color-hover: var(--cz-acc-text) !important;
+  --n-border-focus: 1px solid var(--cz-acc) !important;
+  --n-border-hover: 1px solid var(--cz-acc-line) !important;
+  --n-box-shadow-focus: 0 0 0 3px rgba(224, 123, 34, 0.18) !important;
+  --n-caret-color: var(--cz-acc) !important;
+  --n-color-checked: var(--cz-acc) !important;
+  --n-color-checked-hover: var(--cz-acc-hi) !important;
+  --n-color-checked-pressed: var(--cz-acc) !important;
+  --n-border-checked: 1px solid var(--cz-acc) !important;
+  --n-box-shadow-active: 0 0 0 3px rgba(224, 123, 34, 0.18) !important;
+  --n-loading-color: var(--cz-acc) !important;
+  --n-rail-color-active: var(--cz-acc) !important;
+  --n-fill-color: var(--cz-acc) !important;
+  --n-dot-color-active: var(--cz-acc) !important;
+  --n-item-text-color-active: var(--cz-acc-text) !important;
+  --n-item-icon-color-active: var(--cz-acc-text) !important;
+  --n-option-text-color-active: var(--cz-acc-text) !important;
+  --n-option-check-color: var(--cz-acc) !important;
+}
+/* Botão primário dos componentes hr */
+html.cz-dna .hr-button--primary-type,
+html.cz-dna .n-button--primary-type {
+  --n-color: var(--cz-acc) !important;
+  --n-color-hover: var(--cz-acc-hi) !important;
+  --n-color-pressed: var(--cz-acc) !important;
+  --n-color-focus: var(--cz-acc) !important;
+  --n-text-color: var(--cz-on-acc) !important;
+  --n-text-color-hover: var(--cz-on-acc) !important;
+  --n-text-color-pressed: var(--cz-on-acc) !important;
+  --n-text-color-focus: var(--cz-on-acc) !important;
+  --n-border: 1px solid transparent !important;
+  --n-border-hover: 1px solid transparent !important;
+  --n-border-pressed: 1px solid transparent !important;
+  --n-border-focus: 1px solid transparent !important;
+  --n-ripple-color: var(--cz-acc) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(224, 123, 34, 0.28) !important;
+}
+html.cz-dna .hr-button--primary-type.hr-button--ghost,
+html.cz-dna .hr-button--primary-type.hr-button--secondary {
+  --n-color: var(--cz-acc-soft) !important;
+  --n-text-color: var(--cz-acc-text) !important;
+  box-shadow: none !important;
+}
+/* Classes Tailwind azuis */
+html.cz-dna body:not(#cz) .bg-primary-600, html.cz-dna body:not(#cz) .bg-primary-500,
+html.cz-dna body:not(#cz) .bg-blue-500, html.cz-dna body:not(#cz) .bg-blue-600,
+html.cz-dna body:not(#cz) .btn-primary, html.cz-dna body:not(#cz) .btn.btn-primary {
+  background: linear-gradient(180deg, #FFA24A, #E07B22) !important;
+  border-color: transparent !important;
+  color: var(--cz-on-acc) !important;
+}
+html.cz-dna body:not(#cz) .bg-primary-50, html.cz-dna body:not(#cz) .bg-primary-25,
+html.cz-dna body:not(#cz) .bg-blue-50, html.cz-dna body:not(#cz) [class*="bg-[#EFF4FF]"] {
+  background-color: var(--cz-acc-soft) !important;
+}
+html.cz-dna body:not(#cz) .text-primary-500, html.cz-dna body:not(#cz) .text-primary-600,
+html.cz-dna body:not(#cz) .text-primary-700, html.cz-dna body:not(#cz) .text-blue-500,
+html.cz-dna body:not(#cz) .text-blue-600 {
+  color: var(--cz-acc-text) !important;
+}
+html.cz-dna body:not(#cz) .border-primary-500, html.cz-dna body:not(#cz) .border-primary-600,
+html.cz-dna body:not(#cz) .border-blue-500, html.cz-dna body:not(#cz) .border-primary-300 {
+  border-color: var(--cz-acc-line) !important;
+}
+html.cz-dna body:not(#cz) [style*="rgb(82, 139, 255)"] { border-color: var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) input[type="checkbox"], html.cz-dna body:not(#cz) input[type="radio"] { accent-color: var(--cz-acc); }
+
+/* ===================================================================== */
+/* 3) SUPERFÍCIES                                                          */
+/* ===================================================================== */
+html.cz-dna body, html.cz-dna body:not(#cz) { background: var(--cz-bg) !important; }
+html.cz-dna .pmd-app__side-dock-main-surface {
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--cz-glow), transparent 60%),
+    linear-gradient(var(--cz-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--cz-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--cz-bg) !important;
+}
+/* Containers de página: transparentes para mostrar o fundo */
+html.cz-dna body:not(#cz) .hl_wrapper, html.cz-dna body:not(#cz) .hl_wrapper--inner,
+html.cz-dna body:not(#cz) .hr-wrapper-container, html.cz-dna body:not(#cz) .hr-config-provider,
+html.cz-dna #location-dashboard, html.cz-dna body:not(#cz) .crm-opportunities-content,
+html.cz-dna body:not(#cz) section > .h-screen.bg-gray-50, html.cz-dna body:not(#cz) #smart-list-views-bar {
+  background: transparent !important;
+}
+/* Cartões e áreas brancas */
+html.cz-dna body:not(#cz) .bg-white, html.cz-dna body:not(#cz) .card, html.cz-dna body:not(#cz) .hl-card,
+html.cz-dna body:not(#cz) .hr-collapse-item, html.cz-dna body:not(#cz) .hr-collapse-item__content-inner,
+html.cz-dna body:not(#cz) .contacts-table-card, html.cz-dna body:not(#cz) .opportunitiesCard.ui-card {
+  background-color: var(--cz-surface) !important;
+  color: var(--cz-text);
+}
+html.cz-dna body:not(#cz) .bg-gray-25, html.cz-dna body:not(#cz) .bg-gray-50, html.cz-dna body:not(#cz) .bg-gray-100,
+html.cz-dna body:not(#cz) [class*="bg-[#F7F9FD]"], html.cz-dna body:not(#cz) [class*="bg-[#F9FAFB]"],
+html.cz-dna body:not(#cz) [class*="bg-[#FCFCFD]"], html.cz-dna body:not(#cz) .bg-contacts-panel {
+  background-color: var(--cz-surface-2) !important;
+}
+html.cz-dna body:not(#cz) .bg-gray-200, html.cz-dna body:not(#cz) [class*="bg-[#F2F4F7]"] { background-color: var(--cz-fill-2) !important; }
+html.cz-dna body:not(#cz) [class*="bg-[#ECEEF2]"], html.cz-dna body:not(#cz) [class*="bg-[#eceef2]"] { background-color: var(--cz-rail) !important; }
+
+/* Cartões do painel, tabela de contatos e cards de oportunidade */
+html.cz-dna body:not(#cz) .hr-card, html.cz-dna body:not(#cz) .contacts-table-card {
+  background: var(--cz-surface) !important;
+  border: 1px solid var(--cz-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--cz-shadow) !important;
+}
+html.cz-dna body:not(#cz) .hr-card-header { border-color: var(--cz-line) !important; }
+
+/* Bordas */
+html.cz-dna body:not(#cz) .border, html.cz-dna body:not(#cz) .border-b, html.cz-dna body:not(#cz) .border-t,
+html.cz-dna body:not(#cz) .border-l, html.cz-dna body:not(#cz) .border-r, html.cz-dna body:not(#cz) [class*="border-gray"],
+html.cz-dna body:not(#cz) hr, html.cz-dna body:not(#cz) .panel-resize-slot, html.cz-dna body:not(#cz) .divide-y > * {
+  border-color: var(--cz-line) !important;
+}
+
+/* Texto */
+html.cz-dna body:not(#cz) .text-gray-900, html.cz-dna body:not(#cz) .text-gray-800, html.cz-dna body:not(#cz) .text-black,
+html.cz-dna body:not(#cz) h1, html.cz-dna body:not(#cz) h2, html.cz-dna body:not(#cz) h3, html.cz-dna body:not(#cz) h4,
+html.cz-dna body:not(#cz) .hr-text, html.cz-dna body:not(#cz) .hr-card-header, html.cz-dna body:not(#cz) [id^="data-stage-name-"],
+html.cz-dna body:not(#cz) .hr-base-selection-overlay__wrapper, html.cz-dna body:not(#cz) .hr-base-selection-label__render-label {
+  color: var(--cz-text) !important;
+}
+html.cz-dna body:not(#cz) .text-gray-700, html.cz-dna body:not(#cz) .text-gray-600,
+html.cz-dna body:not(#cz) .hr-form-item-label, html.cz-dna body:not(#cz) .hr-form-item-label__text { color: var(--cz-text-2) !important; }
+html.cz-dna body:not(#cz) .text-gray-500, html.cz-dna body:not(#cz) .text-gray-400 { color: var(--cz-muted) !important; }
+
+/* Campos */
+html.cz-dna body:not(#cz) .hr-input, html.cz-dna body:not(#cz) .hr-base-selection, html.cz-dna body:not(#cz) .search-box {
+  --n-color: var(--cz-fill) !important;
+  --n-color-focus: var(--cz-surface) !important;
+  --n-color-active: var(--cz-surface) !important;
+  --n-text-color: var(--cz-text) !important;
+  --n-placeholder-color: var(--cz-muted) !important;
+  --n-border: 1px solid var(--cz-line-2) !important;
+  border-radius: 10px !important;
+}
+html.cz-dna body:not(#cz) .search-box { background: var(--cz-fill) !important; border: 1px solid var(--cz-line-2) !important; border-radius: 999px !important; }
+
+/* Botões secundários e pílulas */
+html.cz-dna body:not(#cz) .hr-button--default-type, html.cz-dna body:not(#cz) .hr-button--tertiary-type {
+  --n-color: var(--cz-fill) !important;
+  --n-color-hover: var(--cz-fill-2) !important;
+  --n-text-color: var(--cz-text) !important;
+  --n-text-color-hover: var(--cz-acc-text) !important;
+  --n-border: 1px solid var(--cz-line-2) !important;
+  --n-border-hover: 1px solid var(--cz-acc-line) !important;
+  border-radius: 999px !important;
+}
+html.cz-dna body:not(#cz) .button, html.cz-dna body:not(#cz) #list-view-sort-btn,
+html.cz-dna body:not(#cz) .views > span {
+  background: var(--cz-fill) !important;
+  color: var(--cz-text) !important;
+  border-color: var(--cz-line-2) !important;
+  border-radius: 999px !important;
+}
+html.cz-dna body:not(#cz) .button.active, html.cz-dna body:not(#cz) #list-view-advance-filter-btn,
+html.cz-dna body:not(#cz) .pipeline-ribbon .count, html.cz-dna body:not(#cz) .data-count-badge {
+  background: var(--cz-acc-soft) !important;
+  color: var(--cz-acc-text) !important;
+  border: 1px solid var(--cz-acc-line) !important;
+  border-radius: 999px !important;
+}
+html.cz-dna body:not(#cz) .button.active *, html.cz-dna body:not(#cz) .pipeline-ribbon .count * { color: var(--cz-acc-text) !important; }
+
+/* Abas do topo (Conversas | Ações manuais | ...) */
+html.cz-dna .hl_header, html.cz-dna .app-shell-topbar {
+  background: color-mix(in srgb, var(--cz-bg) 85%, transparent) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cz-line) !important;
+}
+html.cz-dna body:not(#cz) .topmenu-navitem, html.cz-dna body:not(#cz) .topmenu-navitem * { color: var(--cz-muted) !important; }
+html.cz-dna body:not(#cz) .topmenu-navitem:hover, html.cz-dna body:not(#cz) .topmenu-navitem:hover * { color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) .topmenu-navitem.active, html.cz-dna body:not(#cz) .topmenu-navitem.active *,
+html.cz-dna body:not(#cz) .topmenu-navitem.router-link-active, html.cz-dna body:not(#cz) .topmenu-navitem.router-link-active * { color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) .topmenu-navitem.active, html.cz-dna body:not(#cz) .topmenu-navitem.router-link-active {
+  box-shadow: inset 0 -2px 0 var(--cz-acc) !important;
+  border-color: transparent !important;
+}
+html.cz-dna body:not(#cz) .topmenu-navtitle { color: var(--cz-text) !important; }
+
+/* Ícones coloridos do topo direito ficam monocromáticos */
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"],
+html.cz-dna .hl_header .hl_header--copilot-icon,
+html.cz-dna .hl_header button.rounded-full {
+  background: var(--cz-fill) !important;
+  border: 1px solid var(--cz-line) !important;
+  color: var(--cz-text-2) !important;
+  box-shadow: none !important;
+}
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"] svg,
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"] svg * {
+  color: var(--cz-text-2) !important;
+  stroke: currentColor;
+}
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"]:hover { border-color: var(--cz-acc-line) !important; }
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"]:hover svg,
+html.cz-dna .hl_header [class*="rounded-full"][class*="bg-"]:hover svg * { color: var(--cz-acc-text) !important; }
+
+/* Tabelas */
+html.cz-dna body:not(#cz) th, html.cz-dna body:not(#cz) thead, html.cz-dna body:not(#cz) .hr-data-table__header,
+html.cz-dna body:not(#cz) .tabulator-header, html.cz-dna body:not(#cz) .tabulator-col, html.cz-dna body:not(#cz) .tabulator-col-content {
+  background: var(--cz-surface-2) !important;
+  color: var(--cz-muted) !important;
+  border-color: var(--cz-line) !important;
+}
+html.cz-dna body:not(#cz) .hr-data-table__header *, html.cz-dna body:not(#cz) .tabulator-col-title { color: var(--cz-muted) !important; }
+html.cz-dna body:not(#cz) td, html.cz-dna body:not(#cz) tr, html.cz-dna body:not(#cz) [class*="hr-data-table__body-row"],
+html.cz-dna body:not(#cz) .tabulator, html.cz-dna body:not(#cz) .tabulator-table, html.cz-dna body:not(#cz) .tabulator-tableholder,
+html.cz-dna body:not(#cz) .tabulator-row, html.cz-dna body:not(#cz) .tabulator-cell, html.cz-dna body:not(#cz) .tabulator-footer,
+html.cz-dna body:not(#cz) .table-container {
+  background: transparent !important;
+  color: var(--cz-text) !important;
+  border-color: var(--cz-line) !important;
+}
+html.cz-dna body:not(#cz) .tabulator-frozen { background: var(--cz-surface) !important; }
+html.cz-dna body:not(#cz) [class*="hr-data-table__body-row"]:hover,
+html.cz-dna body:not(#cz) .tabulator-row:hover, html.cz-dna body:not(#cz) .tabulator-row:hover .tabulator-cell,
+html.cz-dna body:not(#cz) .tabulator-row:hover .tabulator-frozen { background: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .tabulator-cell a { color: var(--cz-text) !important; font-weight: 500; }
+html.cz-dna body:not(#cz) .tabulator-row:hover .tabulator-cell a { color: var(--cz-acc-text) !important; }
+
+/* ===================================================================== */
+/* 4) PAINEL DE CONTROLE: gráficos na paleta                              */
+/* ===================================================================== */
+html.cz-dna body:not(#cz) svg [fill="#53B1FD"] { fill: #E07B22 !important; }
+html.cz-dna body:not(#cz) svg [fill="#528BFF"] { fill: #FFA24A !important; }
+html.cz-dna body:not(#cz) svg [fill="#22CCEE"] { fill: #C2410C !important; }
+html.cz-dna body:not(#cz) svg [fill="#8098F9"] { fill: #16A34A !important; }
+html.cz-dna body:not(#cz) svg [fill="#A48AFB"] { fill: #FBBF24 !important; }
+html.cz-dna.cz-dark body:not(#cz) svg text { fill: var(--cz-text-2) !important; }
+html.cz-dna.cz-dark body:not(#cz) svg [fill="#EAECF0"] { fill: rgba(255, 255, 255, .07) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-card svg [stroke="#fff"] { stroke: var(--cz-surface) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-card svg [stroke="#E0E6F1"] { stroke: rgba(255, 255, 255, .06) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-card svg [fill="white"] { fill: #1E1A16 !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-card svg [fill="rgb(180,180,180)"] { fill: #2A241E !important; }
+
+/* ===================================================================== */
+/* 5) CONVERSAS                                                            */
+/* ===================================================================== */
+/* Colunas flutuando como painéis, com respiro entre elas */
+html.cz-dna body:not(#cz) #conversations-layout { background: transparent !important; }
+html.cz-dna body:not(#cz) #conversations-list .transition-colors.cursor-pointer { background: transparent !important; border-radius: 12px !important; }
+html.cz-dna body:not(#cz) #conversations-list .transition-colors.cursor-pointer:hover { background: var(--cz-fill) !important; }
+html.cz-dna body:not(#cz) #conversations-list [style*="rgb(82, 139, 255)"] {
+  border-color: var(--cz-acc-line) !important;
+  background: var(--cz-acc-soft) !important;
+  border-radius: 12px !important;
+}
+html.cz-dna body:not(#cz) #conversations-list .border-gray-200,
+html.cz-dna body:not(#cz) #conversations-list .border-solid { border-color: transparent !important; }
+/* Barra de ícones da direita */
+html.cz-dna body:not(#cz) #conversations-layout > div:last-child svg { color: var(--cz-muted) !important; }
+html.cz-dna body:not(#cz) #conversations-layout > div:last-child [class*="text-primary"] svg,
+html.cz-dna body:not(#cz) #conversations-layout > div:last-child [class*="bg-primary"] svg { color: var(--cz-acc-text) !important; }
+/* Abas segmentadas (Todos os campos | DND | Ações) */
+html.cz-dna body:not(#cz) .hr-tabs-rail { background: var(--cz-fill) !important; border-color: var(--cz-line) !important; border-radius: 999px !important; }
+html.cz-dna body:not(#cz) .hr-tabs-nav--segment-type { background: transparent !important; }
+html.cz-dna body:not(#cz) .hr-tabs-tab-wrapper { background: transparent !important; }
+html.cz-dna body:not(#cz) .hr-tabs-capsule, html.cz-dna body:not(#cz) .hr-tabs--segment-type .hr-tabs-tab--active {
+  background: var(--cz-surface) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12) !important;
+}
+html.cz-dna body:not(#cz) .hr-tabs-tab--active .hr-tabs-tab__label { color: var(--cz-acc-text) !important; font-weight: 600; }
+html.cz-dna body:not(#cz) .hr-tabs-tab__label { color: var(--cz-text-2) !important; }
+
+/* ---------- WhatsApp: igual ao WhatsApp nos dois modos ---------- */
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer [class*="bg-[#F7F9FD]"],
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .conversation-panel { background-color: #EFEAE2 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .conversation-panel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D9D0C3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' opacity='.7'%3E%3Ccircle cx='18' cy='20' r='6'/%3E%3Cpath d='M52 14h14v10H52zM55 14v-3h8v3'/%3E%3Cpath d='M92 18c4-6 12-6 14 0-2 6-10 6-14 0z'/%3E%3Cpath d='M14 62l8-8 8 8-8 8z'/%3E%3Cpath d='M50 58c0-5 8-5 8 0s-8 9-8 9-8-4-8-9 8-5 8 0'/%3E%3Cpath d='M88 54h18M88 60h12M88 66h16'/%3E%3Cpath d='M16 100c4-8 12-8 16 0'/%3E%3Ccircle cx='60' cy='100' r='3'/%3E%3Ccircle cx='70' cy='96' r='2'/%3E%3Cpath d='M94 94l6 12 6-12z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 240px 240px !important;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .border-b.justify-between { background: #F0F2F5 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .border-b.justify-between * { color: #111B21 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound { background: #D9FDD3 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound { background: #FFFFFF !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound *,
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound * { color: #111B21 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound a,
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound a { color: #027EB5 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) .chat-outbound-hidden, html.cz-dna[data-cz-wa] body:not(#cz) .chat-inbound-hidden { background: #EFEAE2 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer [id^="date-label"] { background: #FFFFFF !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer [id^="date-label"] * { color: #54656F !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .px-3.py-1.max-w-full { background: #FFF5C4 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .px-3.py-1.max-w-full * { color: #54656F !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .text-gray-500 { color: #667781 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea, html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer,
+html.cz-dna[data-cz-wa] body:not(#cz) #conv-composer-inline-expand-trigger { background: #FFFFFF !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea > div:first-child { background: #F0F2F5 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea *, html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer * { color: #111B21; }
+html.cz-dna[data-cz-wa] body:not(#cz) #conv-composer-textarea-input { color: #111B21 !important; background: transparent !important; }
+
+/* ===================================================================== */
+/* 6) LEADS (oportunidades)                                                */
+/* ===================================================================== */
+html.cz-dna body:not(#cz) .opportunitiesCard.stageHeaderBg {
+  background: var(--cz-surface) !important;
+  border: 1px solid var(--cz-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+html.cz-dna body:not(#cz) [class*="crm-opportunities-stage"] > .card,
+html.cz-dna body:not(#cz) .card[class*="crm-opportunities-sta"] {
+  background: var(--cz-fill) !important;
+  border: 1px dashed var(--cz-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card {
+  border: 1px solid var(--cz-line) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--cz-shadow) !important;
+  transition: border-color .15s, transform .15s;
+}
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card:hover { border-color: var(--cz-acc-line) !important; transform: translateY(-1px); }
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card a { color: var(--cz-text) !important; font-weight: 600; }
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card td { color: var(--cz-text-2) !important; }
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card svg { color: var(--cz-muted) !important; }
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card:hover svg { color: var(--cz-acc-text) !important; }
+
+/* ===================================================================== */
+/* 7) POPUPS, MODAIS, GAVETAS E MENUS                                      */
+/* ===================================================================== */
+html.cz-dna .hr-modal, html.cz-dna .hr-dialog, html.cz-dna .hr-drawer, html.cz-dna .hr-drawer-content,
+html.cz-dna .modal-content, html.cz-dna .hr-card.hr-modal {
+  --n-color: var(--cz-surface) !important;
+  --n-color-modal: var(--cz-surface) !important;
+  --n-text-color: var(--cz-text) !important;
+  --n-title-text-color: var(--cz-text) !important;
+  background: var(--cz-surface) !important;
+  color: var(--cz-text) !important;
+  border: 1px solid var(--cz-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35) !important;
+}
+html.cz-dna .hr-popover, html.cz-dna .hr-dropdown-menu, html.cz-dna .hr-base-select-menu,
+html.cz-dna .dropdown-menu {
+  --n-color: var(--cz-surface) !important;
+  --n-option-color-pending: var(--cz-acc-soft) !important;
+  --n-option-color-active: var(--cz-acc-soft) !important;
+  --n-option-text-color: var(--cz-text) !important;
+  --n-text-color: var(--cz-text) !important;
+  --n-option-color-hover: var(--cz-acc-soft) !important;
+  background: var(--cz-surface) !important;
+  color: var(--cz-text) !important;
+  border: 1px solid var(--cz-line) !important;
+  border-radius: 12px !important;
+}
+html.cz-dna .hr-modal-mask, html.cz-dna .hr-drawer-mask { background: rgba(7, 6, 5, 0.55) !important; backdrop-filter: blur(3px); }
+
+/* Modo escuro: textos e superfícies dentro de modais e menus */
+html.cz-dna.cz-dark .hr-modal *, html.cz-dna.cz-dark .hr-drawer *,
+html.cz-dna.cz-dark .hr-popover *, html.cz-dna.cz-dark .hr-dropdown-menu * { border-color: var(--cz-line); }
+html.cz-dna.cz-dark .hr-modal .text-gray-900, html.cz-dna.cz-dark .hr-drawer .text-gray-900,
+html.cz-dna.cz-dark .hr-modal .hr-text, html.cz-dna.cz-dark .hr-drawer .hr-text,
+html.cz-dna.cz-dark .hr-dropdown-option-body__label, html.cz-dna.cz-dark .hr-base-select-option__content { color: var(--cz-text) !important; }
+html.cz-dna.cz-dark .hr-modal .text-gray-600, html.cz-dna.cz-dark .hr-modal .text-gray-700,
+html.cz-dna.cz-dark .hr-drawer .text-gray-600, html.cz-dna.cz-dark .hr-drawer .text-gray-700,
+html.cz-dna.cz-dark .hr-modal .hr-form-item-label { color: var(--cz-text-2) !important; }
+html.cz-dna.cz-dark .hr-modal .bg-white, html.cz-dna.cz-dark .hr-drawer .bg-white,
+html.cz-dna.cz-dark .hr-modal .bg-gray-50, html.cz-dna.cz-dark .hr-drawer .bg-gray-50 { background: var(--cz-surface-2) !important; }
+html.cz-dna.cz-dark .hr-modal .hr-input, html.cz-dna.cz-dark .hr-modal .hr-base-selection,
+html.cz-dna.cz-dark .hr-drawer .hr-input, html.cz-dna.cz-dark .hr-drawer .hr-base-selection {
+  --n-color: var(--cz-fill) !important;
+  --n-text-color: var(--cz-text) !important;
+  --n-border: 1px solid var(--cz-line-2) !important;
+}
+
+/* ===================================================================== */
+/* 8) MENU LATERAL (escuro nos dois modos, identidade da marca)           */
+/* ===================================================================== */
+html.cz-dna #sidebar-v2, html.cz-dna #sidebar-v2 .default-bg-color, html.cz-dna #sidebar-v2.default-bg-color {
+  background: #0B0A08 !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+html.cz-dna #sidebar-v2 nav a, html.cz-dna #sidebar-v2 nav a span,
+html.cz-dna #sidebar-v2 nav a svg, html.cz-dna #sidebar-v2 nav a svg *,
+html.cz-dna #sidebar-v2 nav a img {
+  color: #A9A39B !important;
+  stroke: currentColor;
+}
+html.cz-dna #sidebar-v2 nav a img { filter: grayscale(1) brightness(1.4) opacity(.75); }
+html.cz-dna #sidebar-v2 nav a { border-radius: 10px !important; border-left: 0 !important; margin: 1px 8px !important; }
+html.cz-dna #sidebar-v2 nav a:hover { background: rgba(255, 255, 255, 0.04) !important; }
+html.cz-dna #sidebar-v2 nav a:hover, html.cz-dna #sidebar-v2 nav a:hover * { color: #F4F0EB !important; }
+html.cz-dna #sidebar-v2 nav a.active, html.cz-dna #sidebar-v2 nav a.router-link-active, html.cz-dna #sidebar-v2 nav a.exact-active {
+  background: rgba(224, 123, 34, 0.12) !important;
+  box-shadow: inset 2px 0 0 #E07B22 !important;
+}
+html.cz-dna #sidebar-v2 nav a.active, html.cz-dna #sidebar-v2 nav a.active *,
+html.cz-dna #sidebar-v2 nav a.router-link-active, html.cz-dna #sidebar-v2 nav a.router-link-active * { color: #FFA24A !important; }
+html.cz-dna #sidebar-v2 nav a.active img, html.cz-dna #sidebar-v2 nav a.router-link-active img {
+  filter: sepia(1) saturate(6) hue-rotate(-12deg) brightness(1.05);
+}
+html.cz-dna #sidebar-v2 #globalSearchOpener, html.cz-dna #sidebar-v2 #location-switcher-sidbar-v2 {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 12px !important;
+}
+html.cz-dna #sidebar-v2 hr, html.cz-dna #sidebar-v2 .divider, html.cz-dna #sidebar-v2 .separator,
+html.cz-dna #sidebar-v2 [class*="border-"] { border-color: rgba(255, 255, 255, 0.07) !important; }
+html.cz-dna #sidebar-v2 .badge, html.cz-dna #sidebar-v2 .counter,
+html.cz-dna #sidebar-v2 [class*="bg-yellow"], html.cz-dna #sidebar-v2 [class*="bg-warning"] {
+  background: rgba(224, 123, 34, 0.18) !important;
+  color: #FFA24A !important;
+}
+
+/* ===================================================================== */
+/* 9) BOTÃO DE ALTERNAR TEMA                                               */
+/* ===================================================================== */
+#cz-theme-btn { display: none; }
+html.cz-dna #cz-theme-btn {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  top: 7px;
+  right: 268px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--cz-line-2);
+  background: var(--cz-surface);
+  color: var(--cz-text-2);
+  z-index: 2147482000;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+html.cz-dna #cz-theme-btn:hover { color: var(--cz-acc-text); border-color: var(--cz-acc-line); }
+html.cz-dna #cz-theme-btn svg { width: 16px; height: 16px; }
+html.cz-dna #cz-theme-btn .cz-moon { display: block; }
+html.cz-dna #cz-theme-btn .cz-sun { display: none; }
+html.cz-dna.cz-dark #cz-theme-btn .cz-moon { display: none; }
+html.cz-dna.cz-dark #cz-theme-btn .cz-sun { display: block; }
+@media (max-width: 900px) { html.cz-dna #cz-theme-btn { display: none; } }
+
+/* Barra de rolagem */
+html.cz-dna ::-webkit-scrollbar { width: 8px; height: 8px; }
+html.cz-dna ::-webkit-scrollbar-track { background: transparent; }
+html.cz-dna ::-webkit-scrollbar-thumb { background: var(--cz-line-2); border-radius: 99px; }
+
+/* ===================================================================== */
+/* 10) AJUSTES FINOS                                                       */
+/* ===================================================================== */
+/* Texto digitado dentro dos campos */
+html.cz-dna body:not(#cz) .hr-input__input-el, html.cz-dna body:not(#cz) .hr-input__textarea-el,
+html.cz-dna body:not(#cz) .hr-base-selection-input, html.cz-dna .hr-modal .hr-input__input-el,
+html.cz-dna .hr-drawer .hr-input__input-el {
+  color: var(--cz-text) !important;
+  -webkit-text-fill-color: var(--cz-text) !important;
+  caret-color: var(--cz-acc) !important;
+  background: transparent !important;
+}
+html.cz-dna body:not(#cz) .hr-collapse-item__header-main, html.cz-dna body:not(#cz) .hr-collapse-item__header-main * { color: var(--cz-text) !important; }
+/* Linhas entre conversas da lista */
+html.cz-dna body:not(#cz) #conversations-list .transition-colors.cursor-pointer { border-color: var(--cz-line) !important; }
+/* Ícones redondos do topo direito (idioma, telefone, IA, avisos, ajuda) */
+html.cz-dna .hl_header--controls .btn-circle,
+html.cz-dna .hl_header--controls .btn-circle.btn-primary,
+html.cz-dna .hl_header--controls .btn-circle[class*="btn-"] {
+  background: var(--cz-fill) !important;
+  border: 1px solid var(--cz-line) !important;
+  box-shadow: none !important;
+}
+html.cz-dna .hl_header--controls .btn-circle i,
+html.cz-dna .hl_header--controls .btn-circle svg,
+html.cz-dna .hl_header--controls .btn-circle svg * {
+  color: var(--cz-text-2) !important;
+  fill: currentColor;
+}
+html.cz-dna .hl_header--controls .btn-circle svg [stroke] { fill: none; stroke: currentColor !important; }
+html.cz-dna .hl_header--controls .btn-circle:hover { border-color: var(--cz-acc-line) !important; }
+html.cz-dna .hl_header--controls .btn-circle:hover i,
+html.cz-dna .hl_header--controls .btn-circle:hover svg { color: var(--cz-acc-text) !important; }
+/* Botão de tema dentro da barra do topo */
+html.cz-dna .hl_header--controls #cz-theme-btn { position: static; margin-right: 6px; }
+/* Alguns componentes pintam o fundo direto, sem usar a variável */
+html.cz-dna .hr-button--primary-type:not(.hr-button--ghost):not(.hr-button--secondary):not(.hr-button--text) {
+  background-color: var(--cz-acc) !important;
+  color: var(--cz-on-acc) !important;
+}
+html.cz-dna .hr-button--primary-type:not(.hr-button--ghost):not(.hr-button--secondary):not(.hr-button--text):hover { background-color: var(--cz-acc-hi) !important; }
+html.cz-dna .hr-button--primary-type:not(.hr-button--ghost):not(.hr-button--secondary):not(.hr-button--text) * { color: var(--cz-on-acc) !important; }
+html.cz-dna body:not(#cz) .hr-button--default-type { background-color: var(--cz-fill) !important; color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) .hr-base-selection, html.cz-dna body:not(#cz) .hr-input { background-color: var(--cz-fill) !important; }
+html.cz-dna body:not(#cz) .hr-base-selection-label { background-color: transparent !important; }
+html.cz-dna body:not(#cz) .opportunitiesCard.ui-card [class*="rounded-full"] { background: var(--cz-fill) !important; border-color: var(--cz-line-2) !important; }
+html.cz-dna body:not(#cz) .views > span.active, html.cz-dna body:not(#cz) .views > span[class*="active"] { background: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .bg-background { background-color: var(--cz-rail) !important; }
+/* Gaveta lateral ao abrir uma oportunidade/contato */
+html.cz-dna .drawer-panel { background: var(--cz-surface) !important; border-left: 1px solid var(--cz-line) !important; box-shadow: -20px 0 60px rgba(0, 0, 0, .35) !important; }
+html.cz-dna .drawer-header, html.cz-dna .drawer-header * { color: var(--cz-text) !important; }
+html.cz-dna .drawer-header { border-color: var(--cz-line) !important; }
+/* Ícones do topo com id próprio (ajuda, IA, feedback) */
+html.cz-dna .hl_header #hl_header--help-icon, html.cz-dna .hl_header #hl_header--copilot-icon,
+html.cz-dna .hl_header #recent_activities-toggle, html.cz-dna .feedback-toggle-btn {
+  background: var(--cz-fill) !important;
+  border: 1px solid var(--cz-line) !important;
+  box-shadow: none !important;
+}
+html.cz-dna .hl_header #hl_header--help-icon i, html.cz-dna .hl_header #recent_activities-toggle i { color: var(--cz-text-2) !important; }
+html.cz-dna .hl_header--controls svg, html.cz-dna .feedback-toggle-btn svg { filter: grayscale(1) contrast(.9); opacity: .8; }
+html.cz-dna.cz-dark .hl_header--controls svg, html.cz-dna.cz-dark .feedback-toggle-btn svg { filter: grayscale(1) brightness(1.8); }
+html.cz-dna .hl_header--controls a:hover svg, html.cz-dna .feedback-toggle-btn:hover svg { filter: none; opacity: 1; }
+html.cz-dna .feedback-toggle-icon-bg { background: transparent !important; }
+/* Abas "Todos / + Adicionar" (listas inteligentes) e paginação */
+html.cz-dna .hl-tabs__tab--active, html.cz-dna .hl-tabs__tab--active * { color: var(--cz-acc-text) !important; border-color: var(--cz-acc) !important; }
+html.cz-dna .hl-tabs__tab, html.cz-dna .hl-tabs__label { color: var(--cz-text-2); }
+html.cz-dna .hl-tabs__list { border-color: var(--cz-line) !important; }
+html.cz-dna .tabulator-page { background: transparent !important; color: var(--cz-text-2) !important; border-color: var(--cz-line-2) !important; border-radius: 999px !important; }
+html.cz-dna .tabulator-page.active { color: var(--cz-acc-text) !important; border-color: var(--cz-acc) !important; background: var(--cz-acc-soft) !important; }
+/* Ajuda vem com cor fixa no próprio botão: neutraliza com filtro */
+html.cz-dna #hl_header--help-icon { filter: grayscale(1) brightness(1.15) opacity(.75); }
+html.cz-dna #hl_header--help-icon:hover { filter: none; }
+/* Cabeçalhos das seções do painel de contato (Contato, General Info...) */
+html.cz-dna body:not(#cz) .hr-collapse-item__header,
+html.cz-dna body:not(#cz) .hr-collapse-item__header-main { background: var(--cz-surface) !important; }
+html.cz-dna body:not(#cz) .hr-collapse-item { border-color: var(--cz-line) !important; }
+
+/* ===================================================================== */
+/* 11) MARCAS DO REPINTOR (cazaflow-tema-repintor.js)                     */
+/* O JS lê a cor real e marca; aqui a marca vira a cor da paleta.         */
+/* ===================================================================== */
+html.cz-dna body:not(#cz) [data-cz-c="acc"]:not(#czx):not(#czy):not(#czz) { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) [data-cz-c="t1"]:not(#czx):not(#czy):not(#czz) { color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) [data-cz-c="t2"]:not(#czx):not(#czy):not(#czz) { color: var(--cz-text-2) !important; }
+html.cz-dna body:not(#cz) [data-cz-c="t3"]:not(#czx):not(#czy):not(#czz) { color: var(--cz-muted) !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="acc"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-acc) !important; background-image: none !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="accs"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="s0"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-surface) !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="s1"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-surface-2) !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="s2"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-fill-2) !important; }
+html.cz-dna body:not(#cz) [data-cz-bg="s3"]:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-rail) !important; }
+html.cz-dna body:not(#cz) [data-cz-bd="acc"]:not(#czx):not(#czy):not(#czz) { border-color: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) [data-cz-bd="ln"]:not(#czx):not(#czy):not(#czz) { border-color: var(--cz-line) !important; }
+html.cz-dna body:not(#cz) [data-cz-f="acc"]:not(#czx):not(#czy):not(#czz) { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) [data-cz-s="acc"]:not(#czx):not(#czy):not(#czz) { stroke: var(--cz-acc) !important; }
+/* Menu lateral: nada de azul, nem borda nem fundo */
+html.cz-dna #sidebar-v2 nav a,
+html.cz-dna .sidebar-v2-location #sidebar-v2 .hl_nav-header nav a,
+html.cz-dna .sidebar-v2-agency #sidebar-v2 .hl_nav-header nav a { border-left: 0 !important; border-color: transparent !important; }
+html.cz-dna .sidebar-v2-location #sidebar-v2 .hl_nav-header nav a.active,
+html.cz-dna .sidebar-v2-location #sidebar-v2 .hl_nav-header nav a:hover,
+html.cz-dna .sidebar-v2-agency #sidebar-v2 .hl_nav-header nav a.active,
+html.cz-dna .sidebar-v2-agency #sidebar-v2 .hl_nav-header nav a:hover { border-left: 0 !important; }
+html.cz-dna .sidebar-v2-location #sidebar-v2 .hl_nav-header nav a.active,
+html.cz-dna .sidebar-v2-agency #sidebar-v2 .hl_nav-header nav a.active {
+  background: rgba(224, 123, 34, 0.12) !important;
+  box-shadow: inset 2px 0 0 #E07B22 !important;
+}
+html.cz-dna .sidebar-v2-location #sidebar-v2 .hl_nav-header nav a:not(.active):hover,
+html.cz-dna .sidebar-v2-agency #sidebar-v2 .hl_nav-header nav a:not(.active):hover { background: rgba(255, 255, 255, 0.04) !important; }
+html.cz-dna #sidebar-v2 nav a:not(.active):not(.router-link-active):not(.exact-active) { background: transparent !important; box-shadow: none !important; }
+html.cz-dna #sidebar-v2 nav a:not(.active):not(.router-link-active):not(.exact-active):hover { background: rgba(255, 255, 255, 0.04) !important; }
+
+/* Dentro do campo de mensagem do WhatsApp, tudo continua claro como no WhatsApp */
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .bg-white,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .hr-button,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .flex-row { background-color: #FFFFFF !important; color: #111B21 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea > div:first-child { background-color: #F0F2F5 !important; }
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .hr-button * { color: #111B21 !important; }
+/* Botão "Meus grupos" (Stevo) */
+html.cz-dna #stevo-groups-fixed-button {
+  background: var(--cz-fill) !important;
+  border: 1px solid var(--cz-line-2) !important;
+  color: var(--cz-text-2) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+html.cz-dna #stevo-groups-fixed-button * { color: var(--cz-text-2) !important; }
+html.cz-dna #stevo-groups-fixed-button:hover, html.cz-dna #stevo-groups-fixed-button:hover * { color: var(--cz-acc-text) !important; border-color: var(--cz-acc-line) !important; }
+/* Botão de enviar na conversa de WhatsApp fica verde como no WhatsApp */
+html.cz-dna[data-cz-wa] body:not(#cz) [data-cz-send],
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .bg-primary-600 {
+  background: #00A884 !important;
+  background-image: none !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .bg-primary-600 * { color: #FFFFFF !important; }
+html.cz-dna body:not(#cz) [data-cz-pa="acc"]:not(#czx):not(#czy):not(#czz)::after,
+html.cz-dna body:not(#cz) [data-cz-pb="acc"]:not(#czx):not(#czy):not(#czz)::before { background-color: var(--cz-acc) !important; border-color: var(--cz-acc) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna #sidebar-v2 nav > div.group { background: transparent !important; }
+
+/* 17. Menu interno de Conversas (caixas de entrada) + abas sublinhadas Tailwind */
+html.cz-dna body:not(#cz) .inbox-menu .menu-item.active:not(#czx),
+html.cz-dna body:not(#cz) .inbox-menu .menu-item:hover:not(#czx) {
+  border-color: var(--cz-acc-line) !important;
+  background-color: var(--cz-acc-soft) !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item.active:not(#czx) svg,
+html.cz-dna body:not(#cz) .inbox-menu .menu-item.active:not(#czx) * { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .border-blue-600, html.cz-dna body:not(#cz) .border-blue-700,
+html.cz-dna body:not(#cz) .border-primary-700 { border-color: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) .text-blue-700, html.cz-dna body:not(#cz) .text-blue-800 { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hover\:text-blue-600:hover, html.cz-dna body:not(#cz) .hover\:text-primary-600:hover { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hover\:bg-blue-50:hover, html.cz-dna body:not(#cz) .hover\:bg-primary-50:hover { background-color: var(--cz-acc-soft) !important; }
+
+/* 18. Tags cinza, paginação, avatares, rádios */
+html.cz-dna body:not(#cz) .hr-tag--gray:not(#czx), html.cz-dna body:not(#cz) #owner-dropdown-trigger.hr-tag:not(#czx), html.cz-dna body:not(#cz) #followers-trigger.hr-tag:not(#czx) { --n-color: var(--cz-fill-2) !important; --n-text-color: var(--cz-text-2) !important; background-color: var(--cz-fill-2) !important; color: var(--cz-text-2) !important; border: 1px solid var(--cz-line) !important; }
+html.cz-dna body:not(#cz) .tabulator-page.active:not(#czx):not(#czy) { color: var(--cz-acc-text) !important; border-color: var(--cz-acc) !important; background: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .lv-avatar.contact:not(#czx) { background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; box-shadow: 0 0 0 2px var(--cz-surface) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-icon-wrapper:not(#czx) { background-color: var(--cz-fill-2) !important; }
+html.cz-dna body:not(#cz) textarea:focus, html.cz-dna body:not(#cz) input:focus { box-shadow: 0 0 0 3px rgba(224,123,34,.18) !important; border-color: var(--cz-acc) !important; outline: none !important; }
+html.cz-dna body:not(#cz) .sp-v3-platform-card:not(#czx) { background-color: var(--cz-surface) !important; border-color: var(--cz-line) !important; color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) .cztp-btn.cztp-float:not(#czx) { background: var(--cz-acc) !important; color: var(--cz-on-acc) !important; box-shadow: 0 6px 18px rgba(224,123,34,.3) !important; }
+html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx), html.cz-dna body:not(#cz) .hr-alert--info-type:not(#czx) { --n-color: var(--cz-acc-soft) !important; --n-border: 1px solid var(--cz-acc-line) !important; --n-icon-color: var(--cz-acc) !important; --n-title-text-color: var(--cz-text) !important; --n-content-text-color: var(--cz-text-2) !important; background-color: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx) .hr-alert__border { border-color: var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx) .hr-alert__icon, html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx) .hr-alert__icon * { color: var(--cz-acc) !important; stroke: currentColor; }
+html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx) .hr-alert-body__title, html.cz-dna body:not(#cz) .hr-alert.ui-info:not(#czx) .hr-alert-body__content { color: var(--cz-text) !important; }
+
+/* 19. Componentes n-* (Naive UI puro: Assinaturas, Mídia, Configurações) */
+html.cz-dna body:not(#cz) .n-button--primary-type:not(.n-button--ghost):not(.n-button--secondary):not(.n-button--text):not(#czx) { background-color: var(--cz-acc) !important; color: var(--cz-on-acc) !important; border-radius: 999px !important; }
+html.cz-dna body:not(#cz) .n-button--primary-type:not(.n-button--ghost):not(.n-button--text):not(#czx) * { color: var(--cz-on-acc) !important; }
+html.cz-dna body:not(#cz) .n-button--default-type:not(#czx), html.cz-dna body:not(#cz) .n-button--tertiary-type:not(#czx) { --n-color: var(--cz-fill) !important; --n-color-hover: var(--cz-fill-2) !important; --n-text-color: var(--cz-text) !important; --n-border: 1px solid var(--cz-line-2) !important; background-color: var(--cz-fill) !important; color: var(--cz-text) !important; border-radius: 999px !important; }
+html.cz-dna body:not(#cz) .n-avatar:not(#czx), html.cz-dna body:not(#cz) .hr-avatar.ui-avatar__default:not(#czx), html.cz-dna body:not(#cz) .hr-avatar__container:not(#czx) { background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-radio-button--checked:not(#czx), html.cz-dna body:not(#cz) .n-radio-button--checked:not(#czx) { background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; border-color: var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) .hr-radio-button--checked:not(#czx) *, html.cz-dna body:not(#cz) .n-radio-button--checked:not(#czx) * { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-radio-group__splitor, html.cz-dna body:not(#cz) .n-radio-group__splitor { background-color: var(--cz-line-2) !important; }
+html.cz-dna.cz-dark body:not(#cz) .n-input:not(#czx) { --n-color: var(--cz-fill) !important; --n-color-focus: var(--cz-surface) !important; --n-text-color: var(--cz-text) !important; --n-border: 1px solid var(--cz-line-2) !important; background-color: var(--cz-fill) !important; }
+html.cz-dna body:not(#cz) .n-input__input-el, html.cz-dna body:not(#cz) .n-input__textarea-el { color: var(--cz-text) !important; -webkit-text-fill-color: var(--cz-text) !important; caret-color: var(--cz-acc) !important; }
+html.cz-dna .n-loading-bar, html.cz-dna .hr-loading-bar { background: var(--cz-acc) !important; }
+
+/* 20. Status coloridos no escuro (verde, vermelho, amarelo) */
+html.cz-dna.cz-dark body:not(#cz) .bg-green-100:not(#czx), html.cz-dna.cz-dark body:not(#cz) .bg-green-50:not(#czx) { background-color: rgba(74,222,128,.12) !important; color: #4ADE80 !important; }
+html.cz-dna.cz-dark body:not(#cz) .bg-red-100:not(#czx), html.cz-dna.cz-dark body:not(#cz) .bg-red-50:not(#czx), html.cz-dna.cz-dark body:not(#cz) .bg-error-50:not(#czx) { background-color: rgba(248,113,113,.12) !important; color: #F87171 !important; }
+html.cz-dna.cz-dark body:not(#cz) .bg-yellow-100:not(#czx), html.cz-dna.cz-dark body:not(#cz) .bg-yellow-50:not(#czx), html.cz-dna.cz-dark body:not(#cz) .bg-warning-50:not(#czx), html.cz-dna.cz-dark body:not(#cz) .hl-warning:not(#czx), html.cz-dna.cz-dark body:not(#cz) .n-tag--warning-type:not(#czx), html.cz-dna.cz-dark body:not(#cz) .hr-tag--warning:not(#czx), html.cz-dna.cz-dark body:not(#cz) .n-tag[style*="254, 247, 237"]:not(#czx) { background-color: rgba(251,191,36,.12) !important; border-color: rgba(251,191,36,.3) !important; color: #FBBF24 !important; }
+html.cz-dna.cz-dark body:not(#cz) .n-tag:not(#czx) { --n-color: var(--cz-fill-2) !important; --n-text-color: var(--cz-text-2) !important; }
+
+/* 21. Abas de visão (Previsão), paginação hr, cards de objeto, barra de abas, switches */
+html.cz-dna body:not(#cz) .view-tab--active:not(#czx) { border-color: var(--cz-acc) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .view-tab--active:not(#czx) * { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-button--default-type, html.cz-dna body:not(#cz) .hr-button--tertiary-type { --n-border-focus: 1px solid var(--cz-acc-line) !important; --n-border-pressed: 1px solid var(--cz-acc) !important; --n-text-color-focus: var(--cz-acc-text) !important; --n-text-color-pressed: var(--cz-acc-text) !important; --n-ripple-color: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) .hr-pagination-item__active .hr-button:not(#czx):not(#czy), html.cz-dna body:not(#cz) .hr-pagination-item--active:not(#czx):not(#czy) { border-color: var(--cz-acc) !important; color: var(--cz-acc-text) !important; background-color: var(--cz-acc-soft) !important; border-radius: 999px !important; }
+html.cz-dna body:not(#cz) .hr-pagination-item__active .hr-button:not(#czx) * { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-button--primary-type.hr-button--secondary:not(#czx) { background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-button--primary-type.hr-button--secondary:not(#czx) * { color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .object-card--selected:not(#czx) { border-color: var(--cz-acc) !important; background-color: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .hr-tabs-bar:not(#czx), html.cz-dna body:not(#cz) .n-tabs-bar:not(#czx) { background-color: var(--cz-acc) !important; }
+html.cz-dna [style*="--n-rail-color"] { --n-rail-color-active: var(--cz-acc) !important; }
+html.cz-dna.cz-dark [style*="--n-rail-color"] { --n-rail-color: rgba(255,255,255,.14) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-switch__rail:not(#czx) { background-color: rgba(255,255,255,.14); }
+html.cz-dna body:not(#cz) .hr-switch--active .hr-switch__rail:not(#czx), html.cz-dna body:not(#cz) .n-switch--active .n-switch__rail:not(#czx) { background-color: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) .calendar-ai-edge-tab:not(#czx) { box-shadow: var(--cz-shadow) !important; background: var(--cz-surface) !important; }
+
+/* 22. Roxos/azuis fixos em SVG (ícones de IA, ilustrações) */
+html.cz-dna body:not(#cz) svg [fill="#6938EF" i], html.cz-dna body:not(#cz) svg [fill="#7C5CFF" i], html.cz-dna body:not(#cz) svg [fill="#155EEF" i], html.cz-dna body:not(#cz) svg [fill="#2970FF" i], html.cz-dna body:not(#cz) svg [fill="#004EEB" i] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="#B49CFF" i], html.cz-dna body:not(#cz) svg [fill="#BDB4FE" i], html.cz-dna body:not(#cz) svg [fill="#D9D6FE" i], html.cz-dna body:not(#cz) svg [fill="#84ADFF" i] { fill: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) svg [stroke="#6938EF" i], html.cz-dna body:not(#cz) svg [stroke="#7C5CFF" i], html.cz-dna body:not(#cz) svg [stroke="#155EEF" i], html.cz-dna body:not(#cz) svg [stroke="#2970FF" i] { stroke: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [stroke="#B49CFF" i], html.cz-dna body:not(#cz) svg [stroke="#BDB4FE" i] { stroke: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) .hr-button__border[style*="189, 180, 254"], html.cz-dna body:not(#cz) .hr-button__state-border[style*="189, 180, 254"] { border-color: var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) .hr-button[style*="189, 180, 254"] { --n-border: 1px solid var(--cz-acc-line) !important; --n-border-hover: 1px solid var(--cz-acc) !important; --n-text-color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-button[style*="189, 180, 254"] .hr-button__border { border-color: var(--cz-acc-line) !important; }
+
+/* 23. Escuro: seletores, switchers, tags, paginação */
+html.cz-dna.cz-dark body:not(#cz) .hr-content-switcher:not(#czx), html.cz-dna.cz-dark body:not(#cz) .hr-radio-button:not(.hr-radio-button--checked):not(#czx) { background-color: var(--cz-fill) !important; color: var(--cz-text-2) !important; }
+html.cz-dna.cz-dark body:not(#cz) .n-base-selection:not(#czx), html.cz-dna.cz-dark body:not(#cz) .n-base-selection-label:not(#czx) { --n-color: var(--cz-fill) !important; --n-text-color: var(--cz-text) !important; --n-border: 1px solid var(--cz-line-2) !important; background-color: var(--cz-fill) !important; color: var(--cz-text) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-switch:not(.hr-switch--active) .hr-switch__rail:not(#czx) { background-color: rgba(255,255,255,.14) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-tag--success:not(#czx) { --n-color: rgba(74,222,128,.12) !important; --n-text-color: #4ADE80 !important; background-color: rgba(74,222,128,.12) !important; color: #4ADE80 !important; }
+html.cz-dna body:not(#cz) .hr-tag--info:not(#czx), html.cz-dna body:not(#cz) .hr-tag--primary:not(#czx) { --n-color: var(--cz-acc-soft) !important; --n-text-color: var(--cz-acc-text) !important; --n-border: 1px solid var(--cz-acc-line) !important; background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .hr-tag--info:not(#czx) .hr-tag__border, html.cz-dna body:not(#cz) .hr-tag--primary:not(#czx) .hr-tag__border { border-color: var(--cz-acc-line) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-button--button-type:not(.hr-button--primary-type):not(#czx) { background-color: var(--cz-fill) !important; color: var(--cz-text) !important; }
+html.cz-dna.cz-dark body:not(#cz) .hr-pagination-item:not(#czx) { color: var(--cz-text-2) !important; }
+
+/* 24. Banner do App Studio, Launchpad (collapse e barra de progresso) */
+html.cz-dna body:not(#cz) .app-studio-banner:not(#czx) { background: linear-gradient(120deg, #1C1915, #2A1A0B) !important; border: 1px solid var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) .app-studio-banner__try:not(#czx) { background: var(--cz-acc) !important; color: var(--cz-on-acc) !important; }
+html.cz-dna body:not(#cz) .app-studio-banner__try:not(#czx) * { color: var(--cz-on-acc) !important; }
+html.cz-dna body:not(#cz) .hr-collapse-item__header:not(#czx), html.cz-dna body:not(#cz) .hr-collapse-item__content-inner:not(#czx) { background-color: var(--cz-surface) !important; color: var(--cz-text) !important; }
+html.cz-dna body:not(#cz) .hr-progress-graph-line-fill:not(#czx), html.cz-dna body:not(#cz) .n-progress-graph-line-fill:not(#czx) { background-color: var(--cz-acc) !important; }
+
+/* 25. Botões só texto (menus laterais tipo Pergunte à IA) sem pílula */
+html.cz-dna body:not(#cz) .hr-button--text.hr-button--default-type:not(#czx), html.cz-dna body:not(#cz) .hr-button--text.hr-button--tertiary-type:not(#czx) { background-color: transparent !important; --n-color: transparent !important; --n-border: none !important; --n-border-hover: none !important; border-radius: 10px !important; }
+html.cz-dna body:not(#cz) .hr-button--text.hr-button--default-type:hover:not(#czx) { background-color: var(--cz-fill) !important; }
+
+/* 26. Pergunte à IA */
+html.cz-dna body:not(#cz) .askai-agent-avatar, html.cz-dna body:not(#cz) [class*="askai-agent-avatar"] svg { filter: hue-rotate(135deg) saturate(1.1); }
+html.cz-dna body:not(#cz) .askai-logo-icon, html.cz-dna body:not(#cz) img[class*="askai-logo"] { filter: hue-rotate(150deg) saturate(1.2); }
+html.cz-dna body:not(#cz) .askai-composer-bar::before { background: var(--cz-surface) !important; border: 1px solid var(--cz-line-2) !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar--focused::before { border-color: var(--cz-acc-line) !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar .hr-input:not(#czx) { background-color: transparent !important; --n-border: none !important; --n-border-focus: none !important; --n-box-shadow-focus: none !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar textarea:focus { box-shadow: none !important; }
+html.cz-dna body:not(#cz) .askai-left-panel__menu-row-badge:not(#czx) { background: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar .hr-button__content { background: transparent !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar .hr-button--button-type.hr-button--secondary:not(#czx):not(#czy), html.cz-dna body:not(#cz) .askai-composer-bar .dictation-button:not(#czx):not(#czy) { background-color: var(--cz-fill) !important; color: var(--cz-text) !important; border: 1px solid var(--cz-line-2) !important; }
+html.cz-dna body:not(#cz) .askai-composer-bar .hr-button--button-type.hr-button--secondary:not(#czx):not(#czy) *, html.cz-dna body:not(#cz) .askai-composer-bar .dictation-button:not(#czx):not(#czy) * { color: var(--cz-text) !important; stroke: currentColor; }
+html.cz-dna body:not(#cz) .askai-composer-actions__voice-btn:not(#czx):not(#czy) { background-color: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) .askai-composer-actions__voice-btn:not(#czx):not(#czy) * { color: var(--cz-on-acc) !important; fill: currentColor; }
+html.cz-dna.cz-dark body:not(#cz) img.askai-left-panel__icon, html.cz-dna.cz-dark body:not(#cz) img[class*="askai"][class*="icon"]:not(.askai-logo-icon) { filter: invert(.92) sepia(.15); }
+
+/* 27. Abas de filtro das Conversas (Não lidas / Todos / Recente / Marcado) */
+html.cz-dna body:not(#cz) .border-b-blue-600:not(#czx):not(#czy):not(#czz), html.cz-dna body:not(#cz) .border-b-primary-600:not(#czx):not(#czy):not(#czz) { border-bottom-color: var(--cz-acc) !important; color: var(--cz-acc-text) !important; background-color: var(--cz-acc-soft) !important; }
+html.cz-dna body:not(#cz) .border-b-blue-600:not(#czx) *, html.cz-dna body:not(#cz) .border-b-primary-600:not(#czx) * { color: var(--cz-acc-text) !important; font-weight: 600; }
+html.cz-dna body:not(#cz) button.border-b-transparent.border-b-2:not(#czx):not(#czy):not(#czz) { border-bottom-color: transparent !important; }
+
+/* 28. Barra de listas inteligentes (Contatos): pontas brancas */
+html.cz-dna body:not(#cz) .views-bar-wrapper::before, html.cz-dna body:not(#cz) .views-bar-wrapper::after { background: transparent !important; box-shadow: none !important; }
+html.cz-dna body:not(#cz) .views-bar-wrapper:not(#czx) { background: transparent !important; }
+
+/* 33. Carregamento ao trocar de subconta: ícone CazaFlow + anel laranja */
+html.cz-dna .hl-loader-container {
+  position: relative;
+  background:
+    radial-gradient(600px 360px at 50% 45%, var(--cz-glow), transparent 70%),
+    linear-gradient(var(--cz-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--cz-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--cz-bg) !important;
+}
+html.cz-dna .hl-loader-container .lds-ring { display: none !important; }
+html.cz-dna .hl-loader-container::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 18px;
+  background: #0B0A08 url("https://msgsndr-private.storage.googleapis.com/companyPhotos/f09c744d-d1ee-4eb8-a464-4116e6dd3459.png") center / 58% no-repeat;
+  box-shadow: 0 10px 30px rgba(28, 25, 21, .18), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  animation: czLogoPulse 1.6s ease-in-out infinite;
+}
+html.cz-dna .hl-loader-container::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, #E07B22 80%, #FFA24A 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: czRing .9s linear infinite;
+}
+@keyframes czRing { to { transform: rotate(360deg); } }
+@keyframes czLogoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.94); } }
+
+/* 29. Conversa de Instagram / Messenger com cara de Instagram (claro e escuro) */
+/* html[data-cz-ig]:not([data-cz-wa]) é marcado pelo cazaflow-tema JS quando a conversa aberta é Instagram ou Facebook */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) {
+  --ig-bg: #FFFFFF;
+  --ig-in: #EFEFEF;
+  --ig-in-text: #000000;
+  --ig-out: linear-gradient(135deg, #A033FF 0%, #6A3CF5 50%, #3D7BFA 100%);
+  --ig-line: #DBDBDB;
+  --ig-muted: #737373;
+  --ig-link: #4150F7;
+  --ig-pill: #FFFFFF;
+}
+html.cz-dna.cz-dark[data-cz-ig]:not([data-cz-wa]) {
+  --ig-bg: #000000;
+  --ig-in: #262626;
+  --ig-in-text: #F5F5F5;
+  --ig-line: #262626;
+  --ig-muted: #A8A8A8;
+  --ig-link: #E0F1FF;
+  --ig-pill: #121212;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .conversation-panel,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer [class*="bg-[#F7F9FD]"],
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-messages,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-messages > div {
+  background: var(--ig-bg) !important;
+  background-image: none !important;
+}
+/* Cabeçalho da conversa */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .border-b.justify-between {
+  background: var(--ig-bg) !important;
+  border-color: var(--ig-line) !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .border-b.justify-between * {
+  color: var(--ig-in-text) !important;
+}
+/* Balões: sem rabicho, bem arredondados */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 22px !important;
+  padding: 8px 14px !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound {
+  background: var(--ig-out) !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound * {
+  color: #FFFFFF !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound a {
+  text-decoration: underline !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound {
+  background: var(--ig-in) !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound * {
+  color: var(--ig-in-text) !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound a {
+  color: var(--ig-link) !important;
+}
+/* "Página: ..." fica discreto, como legenda */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-content > .mb-1.truncate {
+  font-size: 11px !important;
+  opacity: .7;
+  margin-bottom: 2px !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-tail,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) .chat-outbound-hidden,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) .chat-inbound-hidden {
+  display: none !important;
+}
+/* Datas e horários discretos, sem pílula */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer [id^="date-label"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer [id^="date-label"] *,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .text-gray-500,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .text-gray-400 {
+  color: var(--ig-muted) !important;
+}
+/* Eventos (oportunidade criada etc.) */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .px-3.py-1.max-w-full {
+  background: transparent !important;
+  border: 1px solid var(--ig-line) !important;
+  box-shadow: none !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .px-3.py-1.max-w-full * {
+  color: var(--ig-muted) !important;
+}
+/* Campo de mensagem: pílula como no Instagram */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea {
+  background: var(--ig-pill) !important;
+  border: 1px solid var(--ig-line) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conv-composer-inline-expand-trigger,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea > div,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea .bg-white,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer .bg-white,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea .hr-input,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer .hr-input {
+  background: transparent !important;
+  --n-color: transparent !important;
+  --n-color-focus: transparent !important;
+  --n-border: none !important;
+  --n-border-focus: none !important;
+  --n-box-shadow-focus: none !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conv-composer-textarea-input,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea textarea,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer textarea {
+  color: var(--ig-in-text) !important;
+  -webkit-text-fill-color: var(--ig-in-text) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea svg,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer svg {
+  color: var(--ig-in-text) !important;
+}
+/* Enviar com o degradê do Instagram */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea .bg-primary-600,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer .bg-primary-600 {
+  background: var(--ig-out) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea .bg-primary-600 *,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer .bg-primary-600 * {
+  color: #FFFFFF !important;
+}
+/* Áudio não funciona no Instagram/Messenger: esconde o botão de gravar */
+html[data-cz-ig]:not([data-cz-wa]) #ghl-audio-btn,
+html[data-cz-ig]:not([data-cz-wa]) .audio-preview {
+  display: none !important;
+}
+/* Rabicho do balão (pseudo-elemento) some no Instagram */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound::after,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-outbound::before,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound::after,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #conversations-central-panel-viewer .chat-bubble-inbound::before {
+  display: none !important;
+}
+/* Campo recolhido ("Digite uma mensagem") sem a caixa cinza do navegador */
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer input,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea input {
+  background: transparent !important;
+  color: var(--ig-in-text) !important;
+  -webkit-text-fill-color: var(--ig-in-text) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-deferred-footer input::placeholder,
+html.cz-dna[data-cz-ig]:not([data-cz-wa]) body:not(#cz) #composer-textarea textarea::placeholder {
+  color: var(--ig-muted) !important;
+  -webkit-text-fill-color: var(--ig-muted) !important;
+}
+
+/* 30. WhatsApp no escuro: a área da conversa continua clara como o WhatsApp */
+/* O modo escuro liga o "color-scheme: dark" do navegador, que pintava os campos de cinza escuro */
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer {
+  color-scheme: light;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer input,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea input,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea textarea,
+html.cz-dna[data-cz-wa] body:not(#cz) #conv-composer-textarea-input {
+  background: transparent !important;
+  color: #111B21 !important;
+  -webkit-text-fill-color: #111B21 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer input::placeholder,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea textarea::placeholder {
+  color: #667781 !important;
+  -webkit-text-fill-color: #667781 !important;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-textarea .hr-input,
+html.cz-dna[data-cz-wa] body:not(#cz) #composer-deferred-footer .hr-input {
+  background: transparent !important;
+  --n-color: transparent !important;
+  --n-color-focus: transparent !important;
+  --n-border: none !important;
+  --n-border-focus: none !important;
+  --n-box-shadow-focus: none !important;
+}
+/* Áudio no WhatsApp: fundo claro (antes ficava preto no escuro), play laranja mantido */
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .attachment-item,
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .attachment-item .bg-white {
+  background-color: transparent !important;
+}
+html.cz-dna[data-cz-wa] body:not(#cz) #conversations-central-panel-viewer .audio-player * {
+  color: #54656F;
+}
+
+/* 31. Menu da caixa de entrada (Conversas): sem caixas brancas, itens em pílula */
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item:not(#czx):not(#czy):not(#czz),
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__header:not(#czx):not(#czy):not(#czz),
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__header-main:not(#czx):not(#czy):not(#czz),
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__content-inner:not(#czx):not(#czy):not(#czz),
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__content-wrapper:not(#czx):not(#czy):not(#czz) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item {
+  margin-top: 6px !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .accordion-header,
+html.cz-dna body:not(#cz) .inbox-menu .accordion-header * {
+  font-family: var(--cz-f-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: var(--cz-muted) !important;
+  font-weight: 500 !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item:not(.accordion-header):not(#czx) {
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  margin: 1px 0 !important;
+  transition: background .15s, color .15s;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item:not(.accordion-header):not(.active):hover:not(#czx) {
+  background: var(--cz-fill-2) !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item:not(.accordion-header):not(.active):not(#czx),
+html.cz-dna body:not(#cz) .inbox-menu .menu-item:not(.accordion-header):not(.active):not(#czx) * {
+  color: var(--cz-text-2) !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item.active:not(.accordion-header):not(#czx) {
+  background: var(--cz-acc-soft) !important;
+  border-color: var(--cz-acc-line) !important;
+}
+html.cz-dna body:not(#cz) .inbox-menu .menu-item.active:not(.accordion-header):not(#czx) * {
+  color: var(--cz-acc-text) !important;
+  font-weight: 600;
+}
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__header-main,
+html.cz-dna body:not(#cz) .inbox-menu .hr-collapse-item__header-main * {
+  font-family: var(--cz-f-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: var(--cz-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* 32. Seletor de subconta: cartão "Criar subconta" no escuro e laranja */
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px dashed rgba(224, 123, 34, 0.45) !important;
+  border-radius: 12px !important;
+}
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta * {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta__icon,
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta__btn {
+  background: #E07B22 !important;
+  border-color: #E07B22 !important;
+}
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta__icon *,
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta__btn * {
+  color: #1A0E04 !important;
+  stroke: currentColor;
+}
+html.cz-dna .hl_v2-location_switcher .hl_create-account-cta__btn {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
