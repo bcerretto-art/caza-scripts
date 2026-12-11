@@ -679,7 +679,7 @@
     var b = D.createElement('span');
     b.className = 'cz-recom';
     b.textContent = 'Recomendado';
-    b.style.cssText = 'display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:600;line-height:16px;vertical-align:middle;background:rgba(224,123,34,.12);color:#B85F10;border:1px solid rgba(224,123,34,.4)';
+    b.style.cssText = 'display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:600;line-height:16px;vertical-align:middle;white-space:nowrap;flex-shrink:0;max-width:none;background:rgba(224,123,34,.12);color:#B85F10;border:1px solid rgba(224,123,34,.4)';
     var p = lbl.querySelector('p');
     if (p) lbl.insertBefore(b, p); else lbl.appendChild(b);
   }
