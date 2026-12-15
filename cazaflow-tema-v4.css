@@ -1213,3 +1213,35 @@ html.cz-dna body:not(#cz) .hr-tabs-nav-y-scroll .hr-tabs-tab:not(.hr-tabs-tab--a
 html.cz-dna body:not(#cz) button.bg-blue-200:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-acc-soft) !important; color: var(--cz-acc-text) !important; }
 html.cz-dna body:not(#cz) button.bg-blue-500:not(#czx):not(#czy):not(#czz), html.cz-dna body:not(#cz) button.bg-blue-600:not(#czx):not(#czy):not(#czz) { background-color: var(--cz-acc) !important; color: #1A0E04 !important; }
 html.cz-dna.cz-dark body:not(#cz) .hr-skeleton:not(#czx):not(#czy):not(#czz) { background-color: rgba(255,255,255,.07) !important; }
+
+/* ===== 37. Gráficos (ECharts): mesma troca de cor quando o gráfico regrava a cor em rgb() depois do hover ===== */
+/* O ECharts escreve #53B1FD no começo, mas depois de passar o mouse regrava como rgb(83,177,253): sem estas regras a barra voltava para o azul. */
+html.cz-dna body:not(#cz) svg [fill="rgb(83,177,253)"], html.cz-dna body:not(#cz) svg [fill="rgb(83, 177, 253)"] { fill: #E07B22 !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(91,194,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(91, 194, 255)"] { fill: #E07B22 !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(82,139,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(82, 139, 255)"] { fill: #FFA24A !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(90,152,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(90, 152, 255)"] { fill: #FFA24A !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(34,204,238)"], html.cz-dna body:not(#cz) svg [fill="rgb(34, 204, 238)"] { fill: #C2410C !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(37,224,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(37, 224, 255)"] { fill: #C2410C !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(128,152,249)"], html.cz-dna body:not(#cz) svg [fill="rgb(128, 152, 249)"] { fill: #16A34A !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(140,167,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(140, 167, 255)"] { fill: #16A34A !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(164,138,251)"], html.cz-dna body:not(#cz) svg [fill="rgb(164, 138, 251)"] { fill: #FBBF24 !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(180,151,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(180, 151, 255)"] { fill: #FBBF24 !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(105,56,239)"], html.cz-dna body:not(#cz) svg [fill="rgb(105, 56, 239)"] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(115,61,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(115, 61, 255)"] { fill: var(--cz-acc) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(124,92,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(124, 92, 255)"] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(136,101,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(136, 101, 255)"] { fill: var(--cz-acc) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(21,94,239)"], html.cz-dna body:not(#cz) svg [fill="rgb(21, 94, 239)"] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(23,103,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(23, 103, 255)"] { fill: var(--cz-acc) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(41,112,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(41, 112, 255)"] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(45,123,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(45, 123, 255)"] { fill: var(--cz-acc) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(0,78,235)"], html.cz-dna body:not(#cz) svg [fill="rgb(0, 78, 235)"] { fill: var(--cz-acc) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(0,85,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(0, 85, 255)"] { fill: var(--cz-acc) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(180,156,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(180, 156, 255)"] { fill: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(198,171,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(198, 171, 255)"] { fill: var(--cz-acc-hi) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(189,180,254)"], html.cz-dna body:not(#cz) svg [fill="rgb(189, 180, 254)"] { fill: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(207,198,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(207, 198, 255)"] { fill: var(--cz-acc-hi) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(217,214,254)"], html.cz-dna body:not(#cz) svg [fill="rgb(217, 214, 254)"] { fill: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(238,235,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(238, 235, 255)"] { fill: var(--cz-acc-hi) !important; filter: brightness(1.08); }
+html.cz-dna body:not(#cz) svg [fill="rgb(132,173,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(132, 173, 255)"] { fill: var(--cz-acc-hi) !important; }
+html.cz-dna body:not(#cz) svg [fill="rgb(145,190,255)"], html.cz-dna body:not(#cz) svg [fill="rgb(145, 190, 255)"] { fill: var(--cz-acc-hi) !important; filter: brightness(1.08); }
+html.cz-dna.cz-dark body:not(#cz) svg [fill="rgb(234,236,240)"], html.cz-dna.cz-dark body:not(#cz) svg [fill="rgb(234, 236, 240)"] { fill: rgba(255, 255, 255, .07) !important; }
